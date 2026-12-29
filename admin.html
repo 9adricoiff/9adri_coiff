@@ -151,20 +151,14 @@
 </main>
 
 <script type="module">
-  const SUPABASE_URL = "https://eslbicgdnlqdyxbpdaxr.supabase.co/rest/v1/";
-  const SUPABASE_KEY = "sb_publishable_fQsXgG_sknrXlIOv_yG0sw_jp9LeF18";
 
-import { createClient } from
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-    "https://esm.sh/@supabase/supabase-js@2";
+const SUPABASE_URL = "https://eslbicgdnlqdyxbpdaxr.supabase.co.";
 
-  // ضع هنا API URL و Publishable key من مشروعك
+const SUPABASE_KEY ="sb_publishable_fQsXgG_sknrXlIOv_yG0sw_jp9LeF18";
 
-  const SUPABASE_URL = "PUT_YOUR_PROJECT_URL_HERE";
-
-  const SUPABASE_KEY = "PUT_YOUR_PUBLISHABLE_KEY_HERE";
-
-  const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const $ = id => document.getElementById(id);
 
