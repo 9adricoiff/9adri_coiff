@@ -1093,7 +1093,239 @@
     new Date().toISOString().split("T")[0];
 
 </script>
+<!-- 9ADRI COIFF - CARTE DE FIDÉLITÉ -->
 
+<section id="loyalty-card">
+
+  <div class="loyalty-card">
+
+    <div class="loyalty-header">
+
+      <span>♛ 9ADRI COIFF</span>
+
+      <span class="loyalty-label">LOYALTY CARD</span>
+
+    </div>
+
+    <h2>CARTE DE FIDÉLITÉ</h2>
+
+    <p>Votre fidélité mérite une récompense</p>
+
+    <div class="stamps" id="stamps">
+
+      <div class="stamp">1</div>
+
+      <div class="stamp">2</div>
+
+      <div class="stamp">3</div>
+
+      <div class="stamp">4</div>
+
+      <div class="stamp">5</div>
+
+    </div>
+
+    <div class="free-reward">
+
+      ✦ 6ÈME COUPE GRATUITE ✦
+
+    </div>
+
+    <p class="loyalty-note">
+
+      5 COUPES PAYÉES = 1 COUPE OFFERTE
+
+    </p>
+
+    <div class="loyalty-footer">
+
+      <span>BLACK • SILVER • GOLD</span>
+
+      <span>9ADRI COIFF</span>
+
+    </div>
+
+  </div>
+
+  <button id="save-card">Télécharger ma carte</button>
+
+</section>
+
+<style>
+
+#loyalty-card {
+
+  padding: 35px 15px;
+
+  background: #080808;
+
+  text-align: center;
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+}
+
+.loyalty-card {
+
+  max-width: 390px;
+
+  margin: auto;
+
+  padding: 25px 18px;
+
+  border: 2px solid #c9a44c;
+
+  border-radius: 18px;
+
+  background: linear-gradient(145deg,#080808,#242424,#090909);
+
+  box-shadow: 0 0 22px #c9a44c33;
+
+}
+
+.loyalty-header,.loyalty-footer {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 8px;
+
+  color: #d7b65c;
+
+  font-size: 12px;
+
+  font-weight: bold;
+
+}
+
+.loyalty-card h2 {
+
+  color: #e4c36c;
+
+  font-size: 23px;
+
+  margin: 28px 0 8px;
+
+}
+
+.loyalty-card p {
+
+  color: #ccc;
+
+  font-size: 12px;
+
+}
+
+.stamps {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  margin: 30px 0;
+
+}
+
+.stamp {
+
+  width: 43px;
+
+  height: 43px;
+
+  border: 2px solid #c9a44c;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #e5c46a;
+
+  font-weight: bold;
+
+}
+
+.stamp.active {
+
+  background: #c9a44c;
+
+  color: #080808;
+
+}
+
+.free-reward {
+
+  color: #e6c46a;
+
+  font-weight: bold;
+
+  padding: 15px 5px;
+
+  border-top: 1px solid #c9a44c;
+
+  border-bottom: 1px solid #c9a44c;
+
+}
+
+.loyalty-note {
+
+  margin: 20px 0;
+
+}
+
+.loyalty-footer {
+
+  margin-top: 25px;
+
+  border-top: 1px solid #555;
+
+  padding-top: 15px;
+
+}
+
+#save-card {
+
+  margin-top: 20px;
+
+  padding: 13px 25px;
+
+  border: 1px solid #c9a44c;
+
+  border-radius: 10px;
+
+  background: #c9a44c;
+
+  color: black;
+
+  font-weight: bold;
+
+}
+
+</style>
+
+<script>
+
+document.getElementById("save-card").addEventListener("click", function() {
+
+  window.print();
+
+});
+
+window.addEventListener("beforeprint", function() {
+
+  document.body.classList.add("printing-card");
+
+});
+
+</script>
 </body>
 
 </html>
