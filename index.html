@@ -1,6 +1,8 @@
+
+
 <!DOCTYPE html>
 
-<html lang="fr">
+<html lang="ar" dir="rtl">
 
 <head>
 
@@ -8,77 +10,683 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>9adri Coiff</title>
+  <meta name="theme-color" content="#090909">
+
+  <meta name="description" content="9adri Coiff - حلاقة احترافية، عناية بالشعر واللحية، وخدمة في المنزل.">
+
+  <title>9adri Coiff | Premium Barber</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
 
-    body {
+    :root {
 
-      margin: 0;
+      --gold: #d6ad60;
 
-      font-family: Arial, sans-serif;
+      --gold-light: #f2d69b;
 
-      background: #101010;
+      --black: #090909;
 
-      color: white;
+      --panel: #141414;
 
-      text-align: center;
+      --white: #f5f2eb;
+
+      --muted: #aaa49a;
 
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+
+      background: var(--black);
+
+      color: var(--white);
+
+      font-family: 'Cairo', sans-serif;
+
+      line-height: 1.7;
+
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+
+      width: min(1120px, 90%);
+
+      margin: auto;
+
+    }
+
+    .gold { color: var(--gold); }
+
+    /* NAVIGATION */
 
     header {
 
-      background: #1b1b1b;
+      position: sticky;
 
-      padding: 35px 15px;
+      top: 0;
 
-      border-bottom: 2px solid #c9a227;
+      z-index: 100;
 
-    }
+      background: rgba(9,9,9,.94);
 
-    h1 {
+      border-bottom: 1px solid rgba(214,173,96,.2);
 
-      color: #d4af37;
-
-      font-size: 38px;
+      backdrop-filter: blur(12px);
 
     }
 
-    section {
+    nav {
 
-      padding: 35px 20px;
+      min-height: 76px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 20px;
 
     }
 
-    .service {
+    .logo {
 
-      background: #202020;
+      font-family: 'Playfair Display', serif;
 
-      padding: 20px;
+      font-size: 27px;
 
-      margin: 15px auto;
+      font-weight: 800;
 
-      max-width: 350px;
+      letter-spacing: 1px;
 
-      border-radius: 12px;
+      direction: ltr;
+
+    }
+
+    .logo span { color: var(--gold); }
+
+    .nav-links {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 27px;
+
+      font-size: 13px;
+
+      color: #ddd;
+
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-button {
+
+      border: 1px solid var(--gold);
+
+      padding: 9px 19px;
+
+      border-radius: 3px;
+
+      color: var(--gold);
+
+      font-size: 13px;
+
+    }
+
+    /* HERO */
+
+    .hero {
+
+      min-height: 610px;
+
+      display: flex;
+
+      align-items: center;
+
+      position: relative;
+
+      overflow: hidden;
+
+      background:
+
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.48)),
+
+        url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85")
+
+        center/cover;
+
+    }
+
+    .hero-content {
+
+      max-width: 680px;
+
+      padding: 100px 0;
+
+    }
+
+    .eyebrow {
+
+      color: var(--gold);
+
+      font-size: 13px;
+
+      letter-spacing: 4px;
+
+      direction: ltr;
+
+      display: inline-block;
+
+      margin-bottom: 18px;
+
+    }
+
+    .hero h1 {
+
+      font-family: 'Playfair Display', serif;
+
+      direction: ltr;
+
+      text-align: right;
+
+      font-size: clamp(48px, 8vw, 88px);
+
+      line-height: 1.1;
+
+      margin-bottom: 18px;
+
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+
+      color: #ddd;
+
+      font-size: 16px;
+
+      max-width: 500px;
+
+      margin-bottom: 32px;
+
+    }
+
+    .buttons {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 13px;
+
+    }
+
+    .btn {
+
+      display: inline-block;
+
+      padding: 13px 27px;
+
+      border: 1px solid var(--gold);
+
+      font-family: inherit;
+
+      font-size: 14px;
+
+      transition: .25s;
+
+      cursor: pointer;
+
+    }
+
+    .btn-primary {
+
+      background: var(--gold);
+
+      color: #111;
+
+      font-weight: 800;
+
+    }
+
+    .btn-primary:hover {
+
+      background: var(--gold-light);
+
+      transform: translateY(-3px);
+
+    }
+
+    .btn-outline { color: var(--gold); }
+
+    .btn-outline:hover {
+
+      background: var(--gold);
+
+      color: #111;
+
+    }
+
+    /* SECTIONS */
+
+    section { padding: 90px 0; }
+
+    .section-heading {
+
+      text-align: center;
+
+      margin-bottom: 45px;
+
+    }
+
+    .section-heading small {
+
+      color: var(--gold);
+
+      letter-spacing: 3px;
+
+      direction: ltr;
+
+      display: inline-block;
+
+      font-size: 12px;
+
+    }
+
+    .section-heading h2 {
+
+      font-size: 35px;
+
+      margin-top: 8px;
+
+    }
+
+    .section-heading p {
+
+      color: var(--muted);
+
+      font-size: 14px;
+
+      margin-top: 8px;
+
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 55px;
+
+      align-items: center;
+
+    }
+
+    .about-image {
+
+      min-height: 390px;
+
+      background:
+
+        url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85")
+
+        center/cover;
+
+      border: 1px solid rgba(214,173,96,.4);
+
+    }
+
+    .about-text h2 {
+
+      font-size: 32px;
+
+      margin-bottom: 18px;
+
+    }
+
+    .about-text p {
+
+      color: var(--muted);
+
+      margin-bottom: 15px;
+
+      font-size: 15px;
+
+    }
+
+    .about-tag {
+
+      display: inline-block;
+
+      margin-top: 15px;
+
+      border-right: 3px solid var(--gold);
+
+      padding-right: 14px;
+
+      color: var(--gold-light);
+
+    }
+
+    /* SERVICES */
+
+    .services { background: #101010; }
+
+    .service-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(4, 1fr);
+
+      gap: 17px;
+
+    }
+
+    .service-card {
+
+      background: var(--panel);
+
+      border: 1px solid #292929;
+
+      padding: 28px 20px;
+
+      transition: .3s;
+
+    }
+
+    .service-card:hover {
+
+      transform: translateY(-7px);
+
+      border-color: var(--gold);
+
+    }
+
+    .service-icon {
+
+      font-size: 28px;
+
+      color: var(--gold);
+
+      margin-bottom: 15px;
+
+    }
+
+    .service-card h3 { font-size: 18px; margin-bottom: 8px; }
+
+    .service-card p {
+
+      color: var(--muted);
+
+      font-size: 13px;
+
+      min-height: 48px;
 
     }
 
     .price {
 
-      color: #d4af37;
+      color: var(--gold);
 
-      font-size: 23px;
+      font-size: 22px;
 
-      font-weight: bold;
+      font-weight: 800;
+
+      margin-top: 18px;
+
+    }
+
+    .price small {
+
+      font-size: 12px;
+
+      font-weight: 400;
+
+    }
+
+    /* GALLERY */
+
+    .gallery-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 15px;
+
+    }
+
+    .gallery-grid img {
+
+      width: 100%;
+
+      height: 260px;
+
+      object-fit: cover;
+
+      filter: grayscale(25%);
+
+      transition: .3s;
+
+      border: 1px solid #292929;
+
+    }
+
+    .gallery-grid img:hover {
+
+      filter: grayscale(0%);
+
+      transform: scale(1.02);
+
+    }
+
+    /* BOOKING */
+
+    .booking { background: #101010; }
+
+    .booking-box {
+
+      max-width: 720px;
+
+      margin: auto;
+
+      padding: 35px;
+
+      background: var(--panel);
+
+      border: 1px solid rgba(214,173,96,.35);
+
+    }
+
+    .booking-box input,
+
+    .booking-box select,
+
+    .booking-box textarea {
+
+      width: 100%;
+
+      padding: 14px;
+
+      margin-bottom: 15px;
+
+      background: #090909;
+
+      border: 1px solid #333;
+
+      color: white;
+
+      font-family: inherit;
+
+      font-size: 14px;
+
+      outline: none;
+
+    }
+
+    .booking-box input:focus,
+
+    .booking-box select:focus,
+
+    .booking-box textarea:focus {
+
+      border-color: var(--gold);
+
+    }
+
+    .booking-box label {
+
+      display: block;
+
+      font-size: 13px;
+
+      color: var(--gold-light);
+
+      margin-bottom: 6px;
+
+    }
+
+    .booking-box button {
+
+      width: 100%;
+
+      font-family: inherit;
+
+      font-weight: 800;
+
+    }
+
+    .booking-note {
+
+      color: var(--muted);
+
+      font-size: 12px;
+
+      text-align: center;
+
+      margin-top: 15px;
+
+    }
+
+    /* CONTACT */
+
+    .contact-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 18px;
+
+    }
+
+    .contact-card {
+
+      background: var(--panel);
+
+      padding: 25px;
+
+      text-align: center;
+
+      border: 1px solid #292929;
+
+    }
+
+    .contact-card strong {
+
+      color: var(--gold);
+
+      display: block;
+
+      margin-bottom: 8px;
+
+    }
+
+    .contact-card p {
+
+      color: var(--muted);
+
+      font-size: 13px;
 
     }
 
     footer {
 
-      padding: 25px;
+      border-top: 1px solid #292929;
 
-      background: #1b1b1b;
+      padding: 28px 0;
+
+      text-align: center;
+
+      color: var(--muted);
+
+      font-size: 12px;
+
+    }
+
+    footer .logo { margin-bottom: 8px; }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+
+      .nav-links { gap: 12px; font-size: 11px; }
+
+      .nav-button { display: none; }
+
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+
+      .about-image { min-height: 300px; }
+
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .contact-grid { grid-template-columns: 1fr; }
+
+      section { padding: 65px 0; }
+
+    }
+
+    @media (max-width: 480px) {
+
+      nav { min-height: 65px; }
+
+      .logo { font-size: 22px; }
+
+      .nav-links { gap: 10px; }
+
+      .hero { min-height: 540px; }
+
+      .hero-content { padding: 75px 0; }
+
+      .hero p { font-size: 14px; }
+
+      .section-heading h2 { font-size: 28px; }
+
+      .service-grid { gap: 10px; }
+
+      .service-card { padding: 20px 13px; }
+
+      .gallery-grid img { height: 180px; }
+
+      .booking-box { padding: 22px 16px; }
 
     }
 
@@ -90,64 +698,406 @@
 
 <header>
 
-  <h1>9adri Coiff</h1>
+  <div class="container">
 
-  <p>Votre style, notre passion</p>
+    <nav>
+
+      <a class="logo" href="#home">9ADRI <span>COIFF.</span></a>
+
+      <div class="nav-links">
+
+        <a href="#home">الرئيسية</a>
+
+        <a href="#about">من نحن</a>
+
+        <a href="#services">الخدمات</a>
+
+        <a href="#gallery">الأعمال</a>
+
+        <a href="#booking">الحجز</a>
+
+      </div>
+
+      <a href="#booking" class="nav-button">احجز الآن</a>
+
+    </nav>
+
+  </div>
 
 </header>
 
-<section>
+<main>
 
-  <h2>Bienvenue chez 9adri Coiff</h2>
+  <section class="hero" id="home">
 
-  <p>Un service de coiffure professionnel chez vous.</p>
+    <div class="container">
 
-</section>
+      <div class="hero-content">
 
-<section>
+        <span class="eyebrow">PREMIUM BARBER EXPERIENCE</span>
 
-  <h2>Nos Services</h2>
+        <h1>9ADRI <span>COIFF.</span></h1>
 
-  <div class="service">
+        <p>
 
-    <h3>Coupe de cheveux</h3>
+          الأناقة تبدأ من التفاصيل.
 
-    <p class="price">10 DT</p>
+          قصّات عصرية، عناية احترافية، ولمسة خاصة
 
-  </div>
+          تليق بإطلالتك.
 
-  <div class="service">
+        </p>
 
-    <h3>Coupe + Barbe</h3>
+        <div class="buttons">
 
-    <p class="price">15 DT</p>
+          <a href="#booking" class="btn btn-primary">احجز موعدك</a>
 
-  </div>
+          <a href="#services" class="btn btn-outline">اكتشف خدماتنا</a>
 
-  <div class="service">
+        </div>
 
-    <h3>Brushing</h3>
+      </div>
 
-    <p>Service disponible</p>
+    </div>
 
-  </div>
+  </section>
 
-  <div class="service">
+  <section id="about">
 
-    <h3>Kératine</h3>
+    <div class="container about-grid">
 
-    <p>Service disponible</p>
+      <div class="about-image"></div>
 
-  </div>
+      <div class="about-text">
 
-</section>
+        <span class="eyebrow">ABOUT 9ADRI COIFF</span>
+
+        <h2>مش مجرّد حلاقة... <span class="gold">إنها أناقة.</span></h2>
+
+        <p>
+
+          في 9adri Coiff، نهتمّ بأدقّ التفاصيل
+
+          باش تكون إطلالتك مميّزة.
+
+          نوفّر خدمات الحلاقة والعناية بالشعر
+
+          واللحية مع الاهتمام براحة الحريف.
+
+        </p>
+
+        <p>
+
+          خدمة في المنزل أو في منزل الحريف،
+
+          حسب الموعد والاتفاق.
+
+        </p>
+
+        <div class="about-tag">QUALITY • STYLE • CONFIDENCE</div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="services" id="services">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <small>OUR SERVICES</small>
+
+        <h2>خدماتنا</h2>
+
+        <p>اختار الخدمة اللي تناسب إطلالتك.</p>
+
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card">
+
+          <div class="service-icon">✂</div>
+
+          <h3>Haircut</h3>
+
+          <p>قصّة شعر عصرية حسب اختيارك.</p>
+
+          <div class="price">10 DT</div>
+
+        </article>
+
+        <article class="service-card">
+
+          <div class="service-icon">♛</div>
+
+          <h3>Haircut + Beard</h3>
+
+          <p>حلاقة شعر مع ترتيب اللحية.</p>
+
+          <div class="price">15 DT</div>
+
+        </article>
+
+        <article class="service-card">
+
+          <div class="service-icon">✧</div>
+
+          <h3>Brushing</h3>
+
+          <p>تصفيف الشعر والعناية بمظهره.</p>
+
+          <div class="price">حسب الاتفاق</div>
+
+        </article>
+
+        <article class="service-card">
+
+          <div class="service-icon">✦</div>
+
+          <h3>Kératine</h3>
+
+          <p>خدمة كيراتين للشعر.</p>
+
+          <div class="price">حسب الاتفاق</div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="gallery">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <small>OUR GALLERY</small>
+
+        <h2>معرض الأعمال</h2>
+
+        <p>بعض الصور من عالم الحلاقة والأناقة.</p>
+
+      </div>
+
+      <div class="gallery-grid">
+
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=85" alt="Barber haircut">
+
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=85" alt="Barber styling">
+
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=85" alt="Barber shop">
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="booking" id="booking">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <small>BOOK YOUR APPOINTMENT</small>
+
+        <h2>احجز موعدك</h2>
+
+        <p>عمّر المعلومات التالية وابعث طلب الحجز.</p>
+
+      </div>
+
+      <form class="booking-box" id="bookingForm">
+
+        <label for="customer">الاسم</label>
+
+        <input id="customer" type="text" placeholder="اكتب اسمك" required>
+
+        <label for="service">الخدمة المطلوبة</label>
+
+        <select id="service" required>
+
+          <option value="">اختار الخدمة</option>
+
+          <option>Haircut - 10 DT</option>
+
+          <option>Haircut + Beard - 15 DT</option>
+
+          <option>Brushing</option>
+
+          <option>Kératine</option>
+
+        </select>
+
+        <label for="date">التاريخ المطلوب</label>
+
+        <input id="date" type="date" required>
+
+        <label for="time">الوقت المطلوب</label>
+
+        <input id="time" type="time" required>
+
+        <label for="place">مكان الخدمة</label>
+
+        <select id="place" required>
+
+          <option value="">اختار المكان</option>
+
+          <option>في منزل الحلاق</option>
+
+          <option>في منزل الحريف</option>
+
+        </select>
+
+        <label for="notes">ملاحظات إضافية</label>
+
+        <textarea id="notes" rows="3" placeholder="اكتب أي تفاصيل إضافية..."></textarea>
+
+        <button class="btn btn-primary" type="submit">
+
+          إرسال طلب الحجز عبر WhatsApp
+
+        </button>
+
+        <p class="booking-note">
+
+          إرسال الطلب لا يعني تأكيد الموعد.
+
+          سيتم تأكيده بعد التواصل معك.
+
+        </p>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <small>GET IN TOUCH</small>
+
+        <h2>تواصل معنا</h2>
+
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-card">
+
+          <strong>LOCATION</strong>
+
+          <p>تونس</p>
+
+        </div>
+
+        <div class="contact-card">
+
+          <strong>BOOKING</strong>
+
+          <p>الحجز عن طريق WhatsApp</p>
+
+        </div>
+
+        <div class="contact-card">
+
+          <strong>HOME SERVICE</strong>
+
+          <p>خدمة في المنزل حسب الاتفاق</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
 
 <footer>
 
-  <h2>9adri Coiff</h2>
+  <div class="logo">9ADRI <span class="gold">COIFF.</span></div>
 
-  <p>Merci pour votre confiance !</p>
+  <p>© 2026 9adri Coiff. All Rights Reserved.</p>
+
+  <p>QUALITY • STYLE • ELEGANCE</p>
+
 </footer>
 
+<script>
+
+  // ضع رقم WhatsApp المخصص للعمل هنا بعد التأكد من موافقتك على نشره.
+
+  // مثال الصيغة: 216XXXXXXXX
+
+  const WHATSAPP_NUMBER = "216XXXXXXXX";
+
+  document.getElementById("bookingForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (WHATSAPP_NUMBER === "216XXXXXXXX") {
+
+      alert("الحجز غير مفعّل بعد. يلزم إضافة رقم WhatsApp أولاً.");
+
+      return;
+
+    }
+
+    const name = document.getElementById("customer").value.trim();
+
+    const service = document.getElementById("service").value;
+
+    const date = document.getElementById("date").value;
+
+    const time = document.getElementById("time").value;
+
+    const place = document.getElementById("place").value;
+
+    const notes = document.getElementById("notes").value.trim();
+
+    const message =
+
+      "طلب حجز جديد - 9adri Coiff%0A" +
+
+      "الاسم: " + encodeURIComponent(name) + "%0A" +
+
+      "الخدمة: " + encodeURIComponent(service) + "%0A" +
+
+      "التاريخ: " + encodeURIComponent(date) + "%0A" +
+
+      "الوقت: " + encodeURIComponent(time) + "%0A" +
+
+      "المكان: " + encodeURIComponent(place) + "%0A" +
+
+      "ملاحظات: " + encodeURIComponent(notes);
+
+    const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
+
+    window.open(url, "_blank");
+
+  });
+
+  // منع اختيار تاريخ سابق
+
+  document.getElementById("date").min =
+
+    new Date().toISOString().split("T")[0];
+
+</script>
+
 </body>
+
 </html>
