@@ -364,7 +364,7 @@ const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
     if (error) {
 
-      message("تعذّر الدخول: " + error.message);
+message("سبب فشل الدخول: " + (error.message || "خطأ غير معروف"));
 
       return;
 
