@@ -1093,219 +1093,249 @@
     new Date().toISOString().split("T")[0];
 
 </script>
-<!-- 9ADRI COIFF - CARTE DE FIDÉLITÉ -->
 
-<section id="loyalty-card">
 
-  <div class="loyalty-card">
+<!-- 9ADRI COIFF - LOYALTY NOTIFICATION -->
 
-    <div class="loyalty-header">
+<div id="loyalty-notification">
 
-      <span>♛ 9ADRI COIFF</span>
+  <button id="close-loyalty" aria-label="Close">×</button>
 
-      <span class="loyalty-label">LOYALTY CARD</span>
+  <div class="loyalty-top">
 
-    </div>
+    <span>♛ 9ADRI COIFF</span>
 
-    <h2>CARTE DE FIDÉLITÉ</h2>
-
-    <p>Votre fidélité mérite une récompense</p>
-
-    <div class="stamps" id="stamps">
-
-      <div class="stamp">1</div>
-
-      <div class="stamp">2</div>
-
-      <div class="stamp">3</div>
-
-      <div class="stamp">4</div>
-
-      <div class="stamp">5</div>
-
-    </div>
-
-    <div class="free-reward">
-
-      ✦ 6ÈME COUPE GRATUITE ✦
-
-    </div>
-
-    <p class="loyalty-note">
-
-      5 COUPES PAYÉES = 1 COUPE OFFERTE
-
-    </p>
-
-    <div class="loyalty-footer">
-
-      <span>BLACK • SILVER • GOLD</span>
-
-      <span>9ADRI COIFF</span>
-
-    </div>
+    <span>LOYALTY CLUB</span>
 
   </div>
 
-  <button id="save-card">Télécharger ma carte</button>
+  <h3>YOUR LOYALTY CARD IS HERE!</h3>
 
-</section>
+  <p class="loyalty-subtitle">5 PAID HAIRCUTS = 1 FREE HAIRCUT</p>
+
+  <div class="loyalty-stamps">
+
+    <span>1</span>
+
+    <span>2</span>
+
+    <span>3</span>
+
+    <span>4</span>
+
+    <span>5</span>
+
+    <span class="gift-stamp">🎁</span>
+
+  </div>
+
+  <div class="loyalty-free">YOUR 6TH HAIRCUT IS FREE</div>
+
+  <button id="download-loyalty">
+
+    ⬇ Download My Card
+
+  </button>
+
+</div>
 
 <style>
 
-#loyalty-card {
+#loyalty-notification {
 
-  padding: 35px 15px;
+  position: fixed;
 
-  background: #080808;
+  top: 12px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(92%, 390px);
+
+  z-index: 9999;
+
+  padding: 18px;
+
+  background: linear-gradient(145deg,#111,#292929);
+
+  color: #fff;
+
+  border: 1px solid #d6ad60;
+
+  border-radius: 15px;
+
+  box-shadow: 0 8px 35px #000b, 0 0 15px #d6ad6033;
 
   text-align: center;
 
-  color: white;
+  font-family: Arial,sans-serif;
 
-  font-family: Arial, sans-serif;
-
-}
-
-.loyalty-card {
-
-  max-width: 390px;
-
-  margin: auto;
-
-  padding: 25px 18px;
-
-  border: 2px solid #c9a44c;
-
-  border-radius: 18px;
-
-  background: linear-gradient(145deg,#080808,#242424,#090909);
-
-  box-shadow: 0 0 22px #c9a44c33;
+  animation: loyaltyIn .6s ease;
 
 }
 
-.loyalty-header,.loyalty-footer {
+@keyframes loyaltyIn {
 
-  display: flex;
+  from { opacity:0; transform:translate(-50%,-120%); }
 
-  justify-content: space-between;
-
-  gap: 8px;
-
-  color: #d7b65c;
-
-  font-size: 12px;
-
-  font-weight: bold;
+  to { opacity:1; transform:translate(-50%,0); }
 
 }
 
-.loyalty-card h2 {
+#close-loyalty {
 
-  color: #e4c36c;
+  position:absolute;
 
-  font-size: 23px;
+  top:5px;
 
-  margin: 28px 0 8px;
+  right:10px;
 
-}
+  border:0;
 
-.loyalty-card p {
+  background:none;
 
-  color: #ccc;
+  color:#aaa;
 
-  font-size: 12px;
+  font-size:23px;
 
-}
-
-.stamps {
-
-  display: flex;
-
-  justify-content: center;
-
-  gap: 9px;
-
-  margin: 30px 0;
+  cursor:pointer;
 
 }
 
-.stamp {
+.loyalty-top {
 
-  width: 43px;
+  display:flex;
 
-  height: 43px;
+  justify-content:space-between;
 
-  border: 2px solid #c9a44c;
+  color:#d6ad60;
 
-  border-radius: 50%;
+  font-size:11px;
 
-  display: flex;
+  font-weight:bold;
 
-  align-items: center;
-
-  justify-content: center;
-
-  color: #e5c46a;
-
-  font-weight: bold;
+  direction:ltr;
 
 }
 
-.stamp.active {
+#loyalty-notification h3 {
 
-  background: #c9a44c;
+  color:#f2d69b;
 
-  color: #080808;
+  font-size:17px;
 
-}
+  margin:17px 0 5px;
 
-.free-reward {
-
-  color: #e6c46a;
-
-  font-weight: bold;
-
-  padding: 15px 5px;
-
-  border-top: 1px solid #c9a44c;
-
-  border-bottom: 1px solid #c9a44c;
+  direction:ltr;
 
 }
 
-.loyalty-note {
+.loyalty-subtitle {
 
-  margin: 20px 0;
+  color:#bbb;
 
-}
+  font-size:10px;
 
-.loyalty-footer {
-
-  margin-top: 25px;
-
-  border-top: 1px solid #555;
-
-  padding-top: 15px;
+  direction:ltr;
 
 }
 
-#save-card {
+.loyalty-stamps {
 
-  margin-top: 20px;
+  display:flex;
 
-  padding: 13px 25px;
+  justify-content:center;
 
-  border: 1px solid #c9a44c;
+  gap:7px;
 
-  border-radius: 10px;
+  margin:17px 0;
 
-  background: #c9a44c;
+  direction:ltr;
 
-  color: black;
+}
 
-  font-weight: bold;
+.loyalty-stamps span {
+
+  width:38px;
+
+  height:38px;
+
+  border:1px solid #d6ad60;
+
+  border-radius:50%;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  color:#f2d69b;
+
+  font-size:13px;
+
+  font-weight:bold;
+
+}
+
+.loyalty-stamps .gift-stamp {
+
+  background:linear-gradient(145deg,#f2d69b,#b88935);
+
+  color:#111;
+
+  border:2px solid #fff0bd;
+
+  font-size:19px;
+
+}
+
+.loyalty-free {
+
+  color:#f2d69b;
+
+  font-size:12px;
+
+  font-weight:bold;
+
+  margin:10px 0 15px;
+
+  direction:ltr;
+
+}
+
+#download-loyalty {
+
+  width:100%;
+
+  padding:12px;
+
+  border:0;
+
+  border-radius:7px;
+
+  background:linear-gradient(90deg,#b88935,#f2d69b);
+
+  color:#111;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+}
+
+@media(max-width:380px) {
+
+  .loyalty-stamps { gap:5px; }
+
+  .loyalty-stamps span {
+
+    width:34px;
+
+    height:34px;
+
+  }
 
 }
 
@@ -1313,17 +1343,199 @@
 
 <script>
 
-document.getElementById("save-card").addEventListener("click", function() {
+const notification = document.getElementById("loyalty-notification");
 
-  window.print();
+document.getElementById("close-loyalty").onclick = () => {
+
+  notification.style.display = "none";
+
+};
+
+// Notification sound
+
+let soundPlayed = false;
+
+function playNotificationSound() {
+
+  if (soundPlayed) return;
+
+  try {
+
+    const AudioContextClass =
+
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    const audio = new AudioContextClass();
+
+    if (audio.state === "suspended") return;
+
+    const oscillator = audio.createOscillator();
+
+    const gain = audio.createGain();
+
+    oscillator.connect(gain);
+
+    gain.connect(audio.destination);
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(880, audio.currentTime);
+
+    gain.gain.setValueAtTime(0.12, audio.currentTime);
+
+    gain.gain.exponentialRampToValueAtTime(
+
+      0.001, audio.currentTime + 0.22
+
+    );
+
+    oscillator.start();
+
+    oscillator.stop(audio.currentTime + 0.22);
+
+    soundPlayed = true;
+
+  } catch (error) {
+
+    // Browser may block automatic sound.
+
+  }
+
+}
+
+window.addEventListener("load", playNotificationSound);
+
+document.addEventListener("pointerdown", playNotificationSound, {
+
+  once:true
 
 });
 
-window.addEventListener("beforeprint", function() {
+// Download loyalty card as PNG
 
-  document.body.classList.add("printing-card");
+document.getElementById("download-loyalty").onclick = function() {
 
-});
+  const canvas = document.createElement("canvas");
+
+  canvas.width = 1000;
+
+  canvas.height = 600;
+
+  const ctx = canvas.getContext("2d");
+
+  const bg = ctx.createLinearGradient(0,0,1000,600);
+
+  bg.addColorStop(0,"#080808");
+
+  bg.addColorStop(0.5,"#292929");
+
+  bg.addColorStop(1,"#080808");
+
+  ctx.fillStyle = bg;
+
+  ctx.fillRect(0,0,1000,600);
+
+  ctx.strokeStyle = "#d6ad60";
+
+  ctx.lineWidth = 8;
+
+  ctx.strokeRect(20,20,960,560);
+
+  ctx.textAlign = "center";
+
+  ctx.direction = "ltr";
+
+  ctx.fillStyle = "#d6ad60";
+
+  ctx.font = "bold 34px Arial";
+
+  ctx.fillText("♛ 9ADRI COIFF",500,90);
+
+  ctx.fillStyle = "#f2d69b";
+
+  ctx.font = "bold 48px Arial";
+
+  ctx.fillText("LOYALTY CARD",500,185);
+
+  ctx.fillStyle = "#cccccc";
+
+  ctx.font = "23px Arial";
+
+  ctx.fillText("YOUR FIDELITY DESERVES A REWARD",500,230);
+
+  for(let i=0;i<6;i++) {
+
+    const x = 205 + i*118;
+
+    const y = 340;
+
+    ctx.beginPath();
+
+    ctx.arc(x,y,39,0,Math.PI*2);
+
+    if(i===5) {
+
+      ctx.fillStyle = "#d6ad60";
+
+      ctx.fill();
+
+      ctx.fillStyle = "#111111";
+
+      ctx.font = "bold 21px Arial";
+
+      ctx.fillText("GIFT",x,y+7);
+
+    } else {
+
+      ctx.strokeStyle = "#d6ad60";
+
+      ctx.lineWidth = 4;
+
+      ctx.stroke();
+
+      ctx.fillStyle = "#f2d69b";
+
+      ctx.font = "bold 27px Arial";
+
+      ctx.fillText(String(i+1),x,y+9);
+
+    }
+
+  }
+
+  ctx.fillStyle = "#f2d69b";
+
+  ctx.font = "bold 27px Arial";
+
+  ctx.fillText("5 PAID HAIRCUTS = 1 FREE HAIRCUT",500,455);
+
+  ctx.fillStyle = "#aaa";
+
+  ctx.font = "20px Arial";
+
+  ctx.fillText("BLACK • SILVER • GOLD",500,525);
+
+  canvas.toBlob(function(blob) {
+
+    if(!blob) return;
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "9ADRI-COIFF-Loyalty-Card.png";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+  },"image/png");
+
+};
 
 </script>
 </body>
